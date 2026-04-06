@@ -12,9 +12,11 @@
 3. Edit `terraform.tfvars` and set your IP in `my_ip`
 
 ## Deploy
+```bash
 terraform init
 terraform plan
 terraform apply
+```
 
 ## Access
 - ALB URL: see `load_balancer_dns` output
@@ -23,5 +25,5 @@ terraform apply
 - SSH to private servers from bastion using password auth
 
 ## Cleanup
-terraform destroy
-# Type yes to confirm. This deletes everything.
+```terraform destroy```
+Type yes to confirm. This deletes everything.
