@@ -11,8 +11,6 @@ systemctl start postgresql
 systemctl enable postgresql
 
 # Enable password auth for bastion access
-# TODO(security): Avoid hardcoded credentials in user-data/command history.
-# Prefer fetching short-lived secrets at boot (e.g., AWS Secrets Manager + IAM role, or SSM Parameter Store).
 echo "ec2-user:TechCorpAdmin123!" | chpasswd
 sed -i "s/PasswordAuthentication no/PasswordAuthentication yes/" /etc/ssh/sshd_config
 systemctl restart sshd
